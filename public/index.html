@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Registration</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 65px 20px;
+        }
+
+        /* Heading */
+
+        .main-container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #222;
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Registration Card */
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+
+            font-size: 14px;
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #4f7fd5;
+            box-shadow: 0 0 0 3px rgba(79, 127, 213, 0.12);
+        }
+
+        input::placeholder {
+            color: #aaa;
+        }
+
+        /* Button */
+
+        button {
+            width: 100%;
+            padding: 12px;
+
+            background-color: #4f7fd5;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #3567bd;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Response Message */
+
+        #message {
+            display: none;
+            margin-top: 18px;
+            padding: 11px;
+
+            font-size: 13px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        #message.success {
+            display: block;
+            color: #166534;
+            background-color: #dcfce7;
+        }
+
+        #message.error {
+            display: block;
+            color: #991b1b;
+            background-color: #fee2e2;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 22px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 45px 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .form-container {
+                padding: 24px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <h1>Hi User, Welcome to our App!</h1>
+
+        <p class="subtitle">
+            You can sign up to the platform to access all
+            important notifications.
+        </p>
+
+
+        <!-- Registration Form -->
+
+        <div class="form-container">
+
+            <form id="signupForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="johndoe@email.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" id="signupBtn">
+                    Sign Up
+                </button>
+
+
+                <div id="message" role="status" aria-live="polite"></div>
+
+            </form>
+
+        </div>
+
+
+        <div class="footer">
+            © 2026 User Registration App
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        const form = document.getElementById("signupForm");
+
+        const message = document.getElementById("message");
+
+        const signupBtn = document.getElementById("signupBtn");
+
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+
+            const username = document.getElementById("username").value.trim();
+
+            const password = document.getElementById("password").value;
+
+
+            message.className = "";
+            message.style.display = "none";
+
+            signupBtn.disabled = true;
+            signupBtn.innerText = "Signing Up...";
+
+
+            try {
+
+                const response = await fetch("/signup", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        email,
+                        username,
+                        password
+                    })
+
+                });
+
+
+                const result = await response.json();
+
+
+                if (response.ok) {
+
+                    message.innerText = result.message;
+                    message.className = "success";
+
+                    form.reset();
+
+                } else {
+
+                    message.innerText = result.message;
+                    message.className = "error";
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                message.innerText = "Unable to connect to server!";
+                message.className = "error";
+
+            }
+
+            finally {
+
+                signupBtn.disabled = false;
+                signupBtn.innerText = "Sign Up";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
