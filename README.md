@@ -1,35 +1,37 @@
-# Node.js + MongoDB Docker Application
+# Node.js + MongoDB Application using Docker
 
-A simple Node.js web application built using **Express.js and MongoDB**, containerized using **Docker**. This project was developed as a hands-on learning exercise to understand Docker fundamentals and containerization.
+A simple user registration web application built using **Node.js, Express.js, and MongoDB**, and containerized using **Docker**.
+
+This project was developed as a hands-on learning exercise to understand Docker fundamentals, containerization, image creation, port mapping, volumes, networking, and Docker Compose.
+
+## Project Overview
+
+The application allows users to register by entering their email, username, and password. The backend processes registration requests and stores user information in MongoDB.
+
+Docker is used to package the Node.js application into a container, making it easier to run in an isolated and consistent environment.
 
 ## Features
 
-- User registration using email, username and password.
-- Backend API developed using Node.js and Express.js.
-- MongoDB database integration for storing user information.
+- User registration with email, username, and password.
+- REST API development using Express.js.
+- MongoDB integration for storing user information.
 - Password hashing using bcrypt.
-- Simple frontend using HTML, CSS and JavaScript.
+- Simple frontend using HTML, CSS, and JavaScript.
+- Docker-based application containerization.
+- MongoDB and Mongo Express setup using Docker Compose.
 
 ## Technologies Used
 
-- **Backend:** Node.js, Express.js
-- **Database:** MongoDB
-- **Frontend:** HTML, CSS, JavaScript
-- **Security:** bcrypt
-- **Containerization:** Docker
-- **Database Management:** Mongo Express
-
-## Docker Concepts Practised
-
-- Docker installation and setup
-- Docker images and containers
-- Writing a Dockerfile
-- Building and running Docker images
-- Port mapping and container networking
-- Docker volumes and bind mounts
-- Docker Compose
-- Connecting MongoDB with a Node.js application
-- Publishing Docker images to Docker Hub
+| Category | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Password Security | bcrypt |
+| Database Management | Mongo Express |
+| Containerization | Docker |
+| Multi-container Management | Docker Compose |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
@@ -38,74 +40,196 @@ Node-App/
 │
 ├── public/
 │   └── index.html
+│
+├── screenshots/
+│   ├── application.png
+│   ├── mongodb.png
+│   ├── docker-containers.png
+│   ├── dockerhub.png
+│   └── bind-mount.png
+│
 ├── server.js
 ├── package.json
 ├── package-lock.json
 ├── Dockerfile
 ├── mongo.yaml
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## Getting Started
+## Application Architecture
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR-USERNAME/node-mongodb-docker-app.git
-cd node-mongodb-docker-app
+```text
+             User
+              |
+              v
+       Frontend (HTML/CSS/JS)
+              |
+              v
+       Node.js + Express
+          (Port 3030)
+              |
+              v
+           MongoDB
+         (Port 27017)
+              |
+              v
+       Database: my-sample-db
+          Collection: users
 ```
 
-### 2. Install dependencies
+## How the Application Works
 
-```bash
-npm install
+1. The user opens the registration page through the browser.
+2. The user enters an email, username, and password.
+3. The frontend sends the registration details to the backend using an HTTP POST request.
+4. Express.js receives the request and processes the submitted data.
+5. The backend checks the input and verifies whether the email already exists.
+6. The password is hashed using bcrypt before storage.
+7. The user information is inserted into the MongoDB `users` collection.
+8. The backend sends a response to the frontend indicating the registration result.
+
+## Docker Implementation
+
+Docker was used to containerize the Node.js application.
+
+### 1. Creating a Dockerfile
+
+A Dockerfile defines the instructions required to package the application.
+
+```dockerfile
+FROM node:20
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3030
+
+CMD ["node", "server.js"]
 ```
 
-### 3. Start MongoDB
+### 2. Building the Docker Image
 
-Using Docker Compose:
-
-```bash
-docker compose -f mongo.yaml up -d
-```
-
-### 4. Run the application
-
-```bash
-node server.js
-```
-
-Open your browser:
-
-`http://localhost:3030`
-
-## Run with Docker
-
-### Build the Docker image
-
-```bash
+```powershell
 docker build -t nodeapp:1.0 .
 ```
 
-### Run the container
+This command builds a Docker image containing the application code and its required dependencies.
 
-```bash
+### 3. Running the Container
+
+```powershell
 docker run -it -p 3030:3030 nodeapp:1.0
 ```
 
-Make sure the MongoDB connection URI is configured to point to a MongoDB instance reachable from the container.
+- `-it`: Runs the container with an interactive terminal.
+- `-p 3030:3030`: Maps the host port to the container port.
 
-## API Endpoints
+The application can then be accessed at:
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/signup` | Register a new user |
-| GET | `/getUsers` | Retrieve registered users |
+`http://localhost:3030`
 
-## Learning Outcome
+### 4. MongoDB and Mongo Express Using Docker Compose
 
-Through this project, I gained practical experience in containerizing a Node.js application, working with Docker images and containers, managing persistent data using volumes, and connecting application services with MongoDB.
+Docker Compose is used to manage the MongoDB and Mongo Express services.
+
+```powershell
+docker compose -f mongo.yaml up -d
+```
+
+MongoDB stores the application data, while Mongo Express provides a web-based interface to view and manage database records.
+
+### 5. Docker Volumes and Bind Mounts
+
+I also practised Docker volumes and bind mounts to understand data persistence and file sharing between the host machine and containers.
+
+Example bind mount:
+
+```powershell
+docker run -it -v "C:\Users\shwet\OneDrive\Desktop\data:/test/data" ubuntu
+```
+
+This mounts the Windows Desktop `data` directory inside the Ubuntu container at `/test/data`.
+
+Files created or modified inside the mounted directory are reflected on the Windows host as well.
+
+## Screenshots
+
+### 1. Application Interface
+
+The registration form used to collect user details.
+
+![Node.js Application](screenshots/application.png)
+
+### 2. MongoDB Database
+
+Mongo Express displaying the `my-sample-db` database and its `users` collection.
+
+![MongoDB Database](screenshots/mongodb.png)
+
+### 3. Docker Containers
+
+Running containers demonstrating the Node.js application and database services.
+
+![Docker Containers](screenshots/docker-containers.png)
+
+### 4. Docker Hub Repository
+
+The published Docker image, demonstrating image creation and distribution through Docker Hub.
+
+![Docker Hub](screenshots/dockerhub.png)
+
+### 5. Docker Bind Mount Practical
+
+Demonstration of file sharing between a Windows host directory and an Ubuntu container.
+
+![Docker Bind Mount](screenshots/bind-mount.png)
+
+## Docker Hub
+
+The application Docker image has also been published to Docker Hub.
+
+**Docker Hub Repository:** [Add Your Docker Hub Repository Link Here]
+
+Example image build and push commands:
+
+```powershell
+docker build -t YOUR-DOCKERHUB-USERNAME/node-app:latest .
+
+docker login
+
+docker push YOUR-DOCKERHUB-USERNAME/node-app:latest
+```
+
+## What I Learned
+
+Through this hands-on project, I gained practical experience with:
+
+- Understanding Docker architecture and containerization.
+- Working with Docker images and containers.
+- Writing Dockerfiles and building custom images.
+- Running containers in interactive and detached modes.
+- Port mapping and container communication.
+- Managing persistent data using Docker volumes.
+- Sharing files using bind mounts.
+- Creating and managing containers using Docker Compose.
+- Connecting a Node.js application with MongoDB.
+- Publishing Docker images to Docker Hub.
+
+## Future Improvements
+
+- Add user login and authentication.
+- Improve application validation and error handling.
+- Use environment variables and Docker secrets for configuration.
+- Containerize the Node.js and MongoDB services together using Docker Compose.
 
 ---
 
-**Author:** Shweta Ithape
+**Developed by Shweta Ithape**
+
+[GitHub](https://github.com/shweta-ithape) | [Docker Hub](https://hub.docker.com/repositories/shweta123456789)
